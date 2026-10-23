@@ -463,7 +463,7 @@ License information will be added when the project's distribution model is final
 
 **Ziham Mahmud**
 
-CSE Undergraduate & Tech Enthusiast
+CSE Undergraduate 
 
 GitHub: [zihammahmud](https://github.com/zihammahmud)
 
