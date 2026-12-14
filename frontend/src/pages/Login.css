@@ -1,4 +1,5 @@
-/**
+
+/*
  * Login page layout — split brand panel + form card.
  * All values come from design tokens (variables.css / themes.css).
  */
@@ -163,45 +164,11 @@
   margin-top: 1px;
 }
 
-/* Buttons */
+/* Button actions — button styles are defined in primitives.css */
 .login__actions {
   display: grid;
   gap: var(--space-3);
   margin-top: var(--space-2);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.btn--primary {
-  background-color: var(--color-accent);
-  color: var(--color-text-inverse);
-}
-
-.btn--primary:hover {
-  background-color: var(--color-accent-hover);
-}
-
-.btn--ghost {
-  background-color: transparent;
-  border-color: var(--color-border);
-  color: var(--color-text-secondary);
-}
-
-.btn--ghost:hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
 }
 
 /* Divider */
