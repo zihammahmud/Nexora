@@ -1,0 +1,68 @@
+/**
+ * Nexora color themes.
+ * Applied via <html data-theme="dark|light">, set by ThemeProvider
+ * and the pre-paint script in index.html.
+ */
+
+/* Dark theme — default, matches the charcoal/indigo identity */
+:root,
+[data-theme='dark'] {
+  --color-bg: #0e1013;
+  --color-bg-elevated: #14171c;
+  --color-surface: #1a1e25;
+  --color-surface-hover: #232a35;
+  --color-border: #2a3140;
+  --color-border-strong: #3a4356;
+
+  --color-text-primary: #eef1f6;
+  --color-text-secondary: #9aa3b2;
+  --color-text-muted: #6b7484;
+  --color-text-inverse: #121418;
+
+  --color-accent: #7c8cf8;
+  --color-accent-hover: #96a4ff;
+  --color-accent-subtle: rgba(124, 140, 248, 0.14);
+  --color-accent-border: rgba(124, 140, 248, 0.35);
+
+  --color-graph-node: #7c8cf8;
+  --color-graph-edge: #3a4356;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  --color-focus-ring: rgba(124, 140, 248, 0.45);
+
+  color-scheme: dark;
+}
+
+/* Light theme */
+[data-theme='light'] {
+  --color-bg: #f4f5f7;
+  --color-bg-elevated: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-hover: #eef0f4;
+  --color-border: #dde1e8;
+  --color-border-strong: #c3c9d4;
+
+  --color-text-primary: #16181d;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #8a93a3;
+  --color-text-inverse: #f4f5f7;
+
+  --color-accent: #5b6ef0;
+  --color-accent-hover: #4858dd;
+  --color-accent-subtle: rgba(91, 110, 240, 0.1);
+  --color-accent-border: rgba(91, 110, 240, 0.3);
+
+  --color-graph-node: #5b6ef0;
+  --color-graph-edge: #c3c9d4;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  --color-focus-ring: rgba(91, 110, 240, 0.35);
+
+  color-scheme: light;
+}
