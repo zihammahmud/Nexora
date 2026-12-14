@@ -7,6 +7,7 @@ import { AppShell } from '@/components/layout/AppShell'
 import { hasDevSession } from '@/features/auth/devSession'
 import Login from '@/pages/Login'
 import GraphPage from '@/pages/GraphPage'
+import DocumentsPage from '@/pages/DocumentsPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 
 /** Guard: without a dev session (later: a real auth session), workspace → login. */
@@ -32,10 +33,7 @@ export default function App() {
             element={<PlaceholderPage title="Overview" description="Your knowledge at a glance — arriving in Phase 6." />}
           />
           <Route path={ROUTES.graph} element={<GraphPage />} />
-          <Route
-            path={ROUTES.documents}
-            element={<PlaceholderPage title="Documents" description="Document library — arriving in Phase 6." />}
-          />
+          <Route path={ROUTES.documents} element={<DocumentsPage />} />
           <Route
             path={ROUTES.search}
             element={<PlaceholderPage title="Semantic Search" description="Meaning-based search — arriving in Phase 7." />}
