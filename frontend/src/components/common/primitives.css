@@ -1,0 +1,121 @@
+/**
+ * Nexora common UI primitives — Button, EmptyState, Modal.
+ * Imported by each primitive component; Vite dedupes it to a single copy.
+ */
+
+/* ----- Button ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--md { padding: var(--space-3) var(--space-4); }
+.btn--sm { padding: var(--space-2) var(--space-3); font-size: var(--font-size-xs); }
+
+.btn--primary { background-color: var(--color-accent); color: var(--color-text-inverse); }
+.btn--primary:hover:not(:disabled) { background-color: var(--color-accent-hover); }
+
+.btn--ghost { background-color: transparent; border-color: var(--color-border); color: var(--color-text-secondary); }
+.btn--ghost:hover:not(:disabled) { background-color: var(--color-surface-hover); color: var(--color-text-primary); }
+
+.btn--danger { background-color: transparent; border-color: var(--color-danger); color: var(--color-danger); }
+.btn--danger:hover:not(:disabled) { background-color: color-mix(in srgb, var(--color-danger) 12%, transparent); }
+
+/* ----- EmptyState ----- */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+.empty-state__icon { color: var(--color-accent); }
+.empty-state__title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.empty-state__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  max-width: 46ch;
+  line-height: var(--line-height-relaxed);
+}
+.empty-state__action { margin-top: var(--space-2); }
+
+/* ----- Modal ----- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal {
+  width: min(520px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) 0;
+}
+
+.modal__title { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+
+.modal__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.modal__close:hover { background-color: var(--color-surface-hover); color: var(--color-text-primary); }
+
+.modal__body {
+  padding: var(--space-4) var(--space-6);
+  overflow-y: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: 0 var(--space-6) var(--space-5);
+}
