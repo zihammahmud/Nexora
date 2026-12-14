@@ -1,3 +1,4 @@
+
 import type { ReactElement } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
@@ -5,6 +6,7 @@ import { ROUTES } from '@/app/routes'
 import { AppShell } from '@/components/layout/AppShell'
 import { hasDevSession } from '@/features/auth/devSession'
 import Login from '@/pages/Login'
+import GraphPage from '@/pages/GraphPage'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
 
 /** Guard: without a dev session (later: a real auth session), workspace → login. */
@@ -29,10 +31,7 @@ export default function App() {
             path={ROUTES.overview}
             element={<PlaceholderPage title="Overview" description="Your knowledge at a glance — arriving in Phase 6." />}
           />
-          <Route
-            path={ROUTES.graph}
-            element={<PlaceholderPage title="Knowledge Graph" description="Interactive relationship graph — arriving in Phase 6." />}
-          />
+          <Route path={ROUTES.graph} element={<GraphPage />} />
           <Route
             path={ROUTES.documents}
             element={<PlaceholderPage title="Documents" description="Document library — arriving in Phase 6." />}
