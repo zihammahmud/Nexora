@@ -1,3 +1,4 @@
+
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react'
 
 import { ROUTES } from '@/app/routes'
+import { Button } from '@/components/common/Button'
 import { startDevSession } from '@/features/auth/devSession'
 import {
   authService,
@@ -37,19 +39,23 @@ export default function Login() {
       : !EMAIL_PATTERN.test(email)
         ? 'Enter a valid email address.'
         : ''
+
     const nextPasswordError = !password
       ? 'Password is required.'
       : password.length < 8
         ? 'Password must be at least 8 characters.'
         : ''
+
     setEmailError(nextEmailError)
     setPasswordError(nextPasswordError)
+
     return nextEmailError === '' && nextPasswordError === ''
   }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setServiceError('')
+
     if (!validate()) return
 
     try {
@@ -77,6 +83,7 @@ export default function Login() {
       {/* Brand panel — hidden on narrow screens */}
       <aside className="login__brand" aria-hidden="true">
         <img className="login__brand-logo" src="/logo.svg" alt="" />
+
         <div>
           <h1 className="login__brand-title">Nexora</h1>
           <p className="login__brand-tagline">
@@ -84,10 +91,20 @@ export default function Login() {
             documents into a living, explorable graph.
           </p>
         </div>
+
         <ul className="login__brand-points">
-          <li><Search size={16} aria-hidden="true" /> Meaning-based semantic search</li>
-          <li><GitBranch size={16} aria-hidden="true" /> Relationship-first knowledge graph</li>
-          <li><AlertTriangle size={16} aria-hidden="true" /> Every answer traced to its sources</li>
+          <li>
+            <Search size={16} aria-hidden="true" />
+            Meaning-based semantic search
+          </li>
+          <li>
+            <GitBranch size={16} aria-hidden="true" />
+            Relationship-first knowledge graph
+          </li>
+          <li>
+            <AlertTriangle size={16} aria-hidden="true" />
+            Every answer traced to its sources
+          </li>
         </ul>
       </aside>
 
@@ -95,7 +112,9 @@ export default function Login() {
       <main className="login__panel">
         <section className="login__card" aria-labelledby="login-heading">
           <div>
-            <h2 id="login-heading" className="login__heading">Sign in</h2>
+            <h2 id="login-heading" className="login__heading">
+              Sign in
+            </h2>
             <p className="login__subheading">
               Access your personal knowledge engine.
             </p>
@@ -110,7 +129,10 @@ export default function Login() {
 
           <form className="login__form" onSubmit={handleSubmit} noValidate>
             <div className="field">
-              <label className="field__label" htmlFor="login-email">Email</label>
+              <label className="field__label" htmlFor="login-email">
+                Email
+              </label>
+
               <div className="field__control">
                 <Mail className="field__icon" size={16} aria-hidden="true" />
                 <input
@@ -122,16 +144,24 @@ export default function Login() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   aria-invalid={emailError !== ''}
-                  aria-describedby={emailError !== '' ? 'login-email-error' : undefined}
+                  aria-describedby={
+                    emailError !== '' ? 'login-email-error' : undefined
+                  }
                 />
               </div>
+
               {emailError !== '' && (
-                <span className="field__error" id="login-email-error">{emailError}</span>
+                <span className="field__error" id="login-email-error">
+                  {emailError}
+                </span>
               )}
             </div>
 
             <div className="field">
-              <label className="field__label" htmlFor="login-password">Password</label>
+              <label className="field__label" htmlFor="login-password">
+                Password
+              </label>
+
               <div className="field__control">
                 <Lock className="field__icon" size={16} aria-hidden="true" />
                 <input
@@ -143,30 +173,31 @@ export default function Login() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   aria-invalid={passwordError !== ''}
-                  aria-describedby={passwordError !== '' ? 'login-password-error' : undefined}
+                  aria-describedby={
+                    passwordError !== '' ? 'login-password-error' : undefined
+                  }
                 />
               </div>
+
               {passwordError !== '' && (
-                <span className="field__error" id="login-password-error">{passwordError}</span>
+                <span className="field__error" id="login-password-error">
+                  {passwordError}
+                </span>
               )}
             </div>
 
             <div className="login__actions">
-              <button type="submit" className="btn btn--primary">Sign in</button>
+              <Button type="submit">Sign in</Button>
             </div>
           </form>
 
           <div className="login__divider">or</div>
 
           <div className="login__actions">
-            <button
-              type="button"
-              className="btn btn--ghost"
-              onClick={handleDevEntry}
-            >
+            <Button variant="ghost" onClick={handleDevEntry}>
               <ArrowRight size={16} aria-hidden="true" />
               Continue in development mode
-            </button>
+            </Button>
           </div>
 
           <div className="login__footer">
@@ -180,7 +211,9 @@ export default function Login() {
           {registerNotice && (
             <div className="login__alert" role="status">
               <AlertTriangle size={16} aria-hidden="true" />
-              <span>Registration is unavailable — the backend is not connected yet.</span>
+              <span>
+                Registration is unavailable — the backend is not connected yet.
+              </span>
             </div>
           )}
         </section>
